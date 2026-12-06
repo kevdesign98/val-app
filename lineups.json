@@ -1,0 +1,35 @@
+[
+    {
+        "id": "lineup-segment-001",
+        "map": "Abyss",
+        "site": "A",
+        "side": "attack",
+        "credits": "Creator",
+        "difficulty": "medium",
+        "title": "Tactical Lineup Segment (0:04 - 0:28)",
+        "description": "Segmento estrappolato dal video di riferimento dal secondo 0:04 allo 0:28.",
+        "agent": {
+            "name": "Brimstone",
+            "icon": "https://media.valorant-api.com/agents/ded3520f-4264-bf56-8132-b5080f3b0696/displayicon.png"
+        },
+        "ability": {
+            "name": "Molly",
+            "key": "Q"
+        },
+        "media": {
+            "videoUrl": "https://www.youtube.com/embed/laUgRg37MPI",
+            "start": 4,
+            "end": 28
+        },
+        "steps": [
+            {
+                "number": 1,
+                "instruction": "Controlla la posizione iniziale nel video intorno al secondo 0:04."
+            },
+            {
+                "number": 2,
+                "instruction": "Allinea il mirino e rilascia l'abilità seguendo l'esecuzione fino al secondo 0:28."
+            }
+        ]
+    }
+]

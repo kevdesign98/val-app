@@ -6,6 +6,7 @@ import { SelectModule } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { DialogModule } from 'primeng/dialog';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-lineups',
@@ -16,6 +17,8 @@ import { DialogModule } from 'primeng/dialog';
 })
 export class LineupsComponent implements OnInit {
   private http = inject(HttpClient);
+  private sanitizer = inject(DomSanitizer);
+
   allLineups: any[] = [];
   filteredLineups: any[] = [];
 
@@ -105,6 +108,46 @@ export class LineupsComponent implements OnInit {
     });
   }
 
+  getSafeVideoUrl(url: string): SafeResourceUrl {
+    if (!url) return '';
+
+    let embedUrl = url;
+
+    // 1. Converte link standard watch?v=ID in embed/ID
+    if (url.includes('watch?v=')) {
+      embedUrl = url.replace('watch?v=', 'embed/').replace('&t=', '?start=');
+    }
+    // 2. Converte link brevi youtu.be/ID in embed/ID
+    else if (url.includes('youtu.be/')) {
+      embedUrl = url.replace('youtu.be/', 'www.youtube-nocookie.com/embed/').replace('?t=', '?start=');
+    }
+
+    // 3. Forza dominio nocookie per maggiore privacy
+    embedUrl = embedUrl.replace('www.youtube.com', 'www.youtube-nocookie.com');
+
+    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
+  }
+
+  /**
+   * Restituisce un link pulito per aprire il video originale su YouTube (per i crediti)
+   */
+  getOriginalYoutubeLink(url: string): string {
+    if (!url) return '#';
+    return url.replace('www.youtube-nocookie.com/embed/', 'www.youtube.com/watch?v=')
+      .replace('www.youtube.com/embed/', 'www.youtube.com/watch?v=');
+  }
+
+  openLineupDetails(lineup: any): void {
+    this.selectedLineup = lineup;
+    this.displayModal = true;
+  }
+
+  closeLineupDetails(): void {
+    this.displayModal = false;
+    // Svuotando selectedLineup alla chiusura, l'iframe viene distrutto e l'audio del video si ferma subito!
+    this.selectedLineup = null;
+  }
+
   /**
     * Restituisce l'immagine statica della mappa dalla cartella assets.
     * Utilizza il nome della mappa presente nel lineup per comporre il path.
@@ -141,13 +184,5 @@ export class LineupsComponent implements OnInit {
     });
   }
 
-  openLineupDetails(lineup: any): void {
-    this.selectedLineup = lineup;
-    this.displayModal = true;
-  }
 
-  closeLineupDetails(): void {
-    this.displayModal = false;
-    this.selectedLineup = null;
-  }
 }

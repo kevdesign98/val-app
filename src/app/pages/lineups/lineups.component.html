@@ -146,89 +146,81 @@
 
     </div>
     <!-- DIALOG OVERLAY DETTAGLIO TATTICO -->
-    <p-dialog [(visible)]="displayModal" [modal]="true" [resizable]="false" [draggable]="false" appendTo="body"
-        styleClass="w-full max-w-5xl bg-[#0a0a0c] border border-white/10 rounded-[32px] overflow-hidden"
-        [showHeader]="false">
+    <!-- MODALE DETTAGLI LINEUP (VIDEO + STEPS) -->
+    <p-dialog [(visible)]="displayModal" [modal]="true" [dismissableMask]="true" [draggable]="false" [resizable]="false"
+        (onHide)="closeLineupDetails()"
+        styleClass="w-full max-w-3xl bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden text-white shadow-2xl">
 
-        @if (selectedLineup) {
-        <div class="relative text-white p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <ng-template pTemplate="header">
+            @if (selectedLineup) {
+            <div class="flex items-center gap-3">
+                <span
+                    class="bg-[#ff4655] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
+                    {{ selectedLineup.map }} • SITE {{ selectedLineup.site }}
+                </span>
+                <span class="text-xs font-mono text-gray-400 uppercase">
+                    // {{ selectedLineup.agent?.name }} ({{ selectedLineup.ability?.key }})
+                </span>
+            </div>
+            }
+        </ng-template>
 
-            <!-- Pulsante Chiudi -->
-            <button (click)="closeLineupDetails()"
-                class="absolute top-4 right-4 z-50 bg-white/5 hover:bg-[#ff4655] border border-white/10 hover:border-transparent w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 group">
-                <span class="text-white font-mono text-sm group-hover:scale-110">✕</span>
-            </button>
+        @if (displayModal && selectedLineup) {
+        <div class="space-y-6 pt-2">
 
-            <!-- COLONNA SINISTRA: INFO E PASSAGGI (6 Colonne) -->
-            <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
-                <div>
-                    <!-- Intestazione Badge -->
-                    <div class="flex items-center gap-3 mb-4">
-                        <span
-                            class="bg-[#ff4655] text-white text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider">
-                            SITE {{ selectedLineup.site }}
-                        </span>
-                        <span
-                            class="bg-white/5 text-gray-400 border border-white/10 text-[10px] font-mono px-2.5 py-1 rounded-md uppercase">
-                            {{ selectedLineup.map }}
-                        </span>
-                        <span class="text-[10px] font-mono text-white/40">// BY {{ selectedLineup.credits }}</span>
-                    </div>
-
-                    <!-- Titolo Lineup -->
-                    <h2 class="text-2xl font-black uppercase italic tracking-tight text-white mb-2">
-                        {{ selectedLineup.title }}
-                    </h2>
-                    <p class="text-xs text-gray-400 leading-relaxed font-medium mb-6">
-                        {{ selectedLineup.description }}
-                    </p>
-
-                    <!-- LISTA STEP STRUTTURATA (Tattica) -->
-                    <div class="space-y-4">
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#ff4655] block">//
-                            EXECUTION_STEPS</span>
-
-                        @for (step of selectedLineup.steps; track $index) {
-                        <div
-                            class="flex gap-4 items-start bg-white/[0.02] border border-white/5 p-4 rounded-2xl hover:border-white/10 transition-colors">
-                            <div
-                                class="flex-shrink-0 w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff4655] to-indigo-600 flex items-center justify-center font-mono font-black text-xs text-white shadow-lg shadow-red-500/10">
-                                0{{ $index + 1 }}
-                            </div>
-                            <p class="text-xs font-medium text-gray-300 leading-relaxed pt-1">
-                                {{ step }}
-                            </p>
-                        </div>
-                        }
-                    </div>
-                </div>
-
-                <!-- Info extra in basso -->
-                <div class="pt-4 border-t border-white/5 flex items-center gap-3 text-xs text-gray-500 font-mono">
-                    <span>ABILIY: <strong class="text-white">{{ selectedLineup.ability.name }} ({{
-                            selectedLineup.ability.key }})</strong></span>
-                    <span>•</span>
-                    <span class="capitalize">DIFFICULTY: <strong class="text-white">{{ selectedLineup.difficulty
-                            }}</strong></span>
-                </div>
+            <!-- Titolo e Descrizione -->
+            <div>
+                <h2 class="text-2xl font-black uppercase tracking-tight text-white">
+                    {{ selectedLineup.title }}
+                </h2>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                    {{ selectedLineup.description }}
+                </p>
             </div>
 
-            <!-- COLONNA DESTRA: MEDIA IMMAGINE/VIDEO (7 Colonne) -->
-            <div class="lg:col-span-7 flex items-center justify-center">
-                <div
-                    class="w-full h-full min-h-[300px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-white/10 bg-black/50 relative shadow-2xl group/media">
-                    @if (selectedLineup.media?.type === 'video') {
-                    <!-- Se c'è un video, carichiamo il player nativo -->
-                    <video [src]="selectedLineup.media.url" controls autoplay loop muted
-                        class="w-full h-full object-cover">
-                    </video>
-                    } @else {
-                    <!-- Se è un'immagine di anteprima mirino -->
-                    <img [src]="selectedLineup.media.url || selectedLineup.media.preview"
-                        class="w-full h-full object-cover opacity-90 group-hover/media:scale-102 transition-transform duration-700">
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 p-4 text-center">
-                        <span class="text-[10px] font-mono text-white/40 uppercase tracking-widest">Crosshair Alignment
-                            Preview</span>
+            <!-- Player Video YouTube (Caricato solo a modale aperto) -->
+            @if (selectedLineup.media?.videoUrl) {
+            <div
+                class="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black shadow-inner">
+                <iframe [src]="getSafeVideoUrl(selectedLineup.media.videoUrl)" class="w-full h-full" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            }
+
+            <!-- Barra Crediti Creator -->
+            <div
+                class="flex items-center justify-between bg-white/[0.03] border border-white/5 px-4 py-2.5 rounded-xl text-xs font-mono">
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i class="pi pi-youtube text-[#ff4655] text-base"></i>
+                    <span>Lineup by <strong class="text-white">{{ selectedLineup.credits }}</strong></span>
+                </div>
+                @if (selectedLineup.media?.videoUrl) {
+                <a [href]="getOriginalYoutubeLink(selectedLineup.media.videoUrl)" target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[10px] uppercase tracking-wider text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors">
+                    Watch on YouTube <i class="pi pi-external-link text-[9px]"></i>
+                </a>
+                }
+            </div>
+
+            <!-- Lista degli Steps -->
+            <div class="border-t border-white/5 pt-5">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
+                    // EXECUTION_STEPS ({{ selectedLineup.steps?.length || 0 }})
+                </h3>
+
+                <div class="space-y-3">
+                    @for (step of selectedLineup.steps; track $index) {
+                    <div class="flex items-start gap-3.5 bg-white/[0.02] border border-white/5 p-3.5 rounded-2xl">
+                        <span
+                            class="w-6 h-6 rounded-lg bg-[#ff4655]/10 border border-[#ff4655]/30 text-[#ff4655] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                            {{ step.number || ($index + 1) }}
+                        </span>
+                        <p class="text-xs text-gray-300 leading-relaxed pt-0.5">
+                            {{ step.instruction || step }}
+                        </p>
                     </div>
                     }
                 </div>

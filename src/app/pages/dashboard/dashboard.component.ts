@@ -102,8 +102,8 @@ export class DashboardComponent implements OnInit {
       }
 
       this.seo.generateTags({
-        title: 'La tua Dashboard Analitica',
-        description: 'Scopri il tuo livello di Tilt, l\'efficacia delle tue utility e i consigli dell\'AI su ValApp.',
+        title: 'Your Analytics Dashboard',
+        description: 'Find out your tilt level, how effective your utility spells are, and get AI tips on ValApp.',
         image: 'https://valapp.it/assets/dashboard-preview.png'
       });
     });
@@ -369,7 +369,7 @@ export class DashboardComponent implements OnInit {
           this.loadingAI = false;
         },
         error: () => {
-          this.aiAnalysis = { summary: "Errore nell'analisi.", tip: "Riprova tra poco." };
+          this.aiAnalysis = { summary: "Error during analysis.", tip: "Please try again in a few moments." };
           this.loadingAI = false;
         }
       });
@@ -384,10 +384,10 @@ export class DashboardComponent implements OnInit {
 
   getRole(agent: string): string {
     const roles: any = {
-      'Jett': 'Duelist', 'Reyna': 'Duelist', 'Raze': 'Duelist', 'Phoenix': 'Duelist', 'Neon': 'Duelist', 'Yoru': 'Duelist', 'Iso': 'Duelist',
-      'Sage': 'Sentinel', 'Cypher': 'Sentinel', 'Killjoy': 'Sentinel', 'Chamber': 'Sentinel', 'Deadlock': 'Sentinel',
-      'Sova': 'Initiator', 'Breach': 'Initiator', 'Skye': 'Initiator', 'KAY/O': 'Initiator', 'Fade': 'Initiator', 'Gekko': 'Initiator',
-      'Brimstone': 'Controller', 'Omen': 'Controller', 'Viper': 'Controller', 'Astra': 'Controller', 'Harbor': 'Controller', 'Clove': 'Controller'
+      'Jett': 'Duelist', 'Reyna': 'Duelist', 'Raze': 'Duelist', 'Phoenix': 'Duelist', 'Neon': 'Duelist', 'Yoru': 'Duelist', 'Iso': 'Duelist', 'Hush': 'Duelist', 'Waylay': 'Duelist',
+      'Sage': 'Sentinel', 'Cypher': 'Sentinel', 'Killjoy': 'Sentinel', 'Chamber': 'Sentinel', 'Deadlock': 'Sentinel', 'Veto': 'Sentinel', 'Vyse': 'Sentinel',
+      'Sova': 'Initiator', 'Breach': 'Initiator', 'Skye': 'Initiator', 'KAY/O': 'Initiator', 'Fade': 'Initiator', 'Gekko': 'Initiator', 'Tejo': 'Initiator',
+      'Brimstone': 'Controller', 'Omen': 'Controller', 'Viper': 'Controller', 'Astra': 'Controller', 'Harbor': 'Controller', 'Clove': 'Controller', 'Miks': 'Controller'
     };
     return roles[agent] || 'Unknown';
   }

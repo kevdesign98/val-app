@@ -23,22 +23,22 @@
       <div
         class="flex items-center gap-2 bg-white/[0.02] border border-white/5 p-1.5 rounded-2xl backdrop-blur-md font-mono text-xs font-bold">
         <button (click)="filterByRegion('EMEA')" [class.bg-indigo-600]="currentRegion === 'EMEA'"
-          [class.text-white/50]="currentRegion !== 'EMEA'"
+          [class.text-white]="currentRegion !== 'EMEA'"
           class="px-5 py-2 rounded-xl text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all uppercase tracking-wider">
           EMEA
         </button>
         <button (click)="filterByRegion('AMERICAS')" [class.bg-indigo-600]="currentRegion === 'AMERICAS'"
-          [class.text-white/50]="currentRegion !== 'AMERICAS'"
+          [class.text-white]="currentRegion !== 'AMERICAS'"
           class="px-5 py-2 rounded-xl text-white transition-all uppercase tracking-wider">
           Americas
         </button>
         <button (click)="filterByRegion('PACIFIC')" [class.bg-indigo-600]="currentRegion === 'PACIFIC'"
-          [class.text-white/50]="currentRegion !== 'PACIFIC'"
+          [class.text-white]="currentRegion !== 'PACIFIC'"
           class="px-5 py-2 rounded-xl text-white transition-all uppercase tracking-wider">
           Pacific
         </button>
         <button (click)="filterByRegion('CN')" [class.bg-indigo-600]="currentRegion === 'CN'"
-          [class.text-white/50]="currentRegion !== 'CN'"
+          [class.text-white]="currentRegion !== 'CN'"
           class="px-5 py-2 rounded-xl text-white transition-all uppercase tracking-wider">
           CN
         </button>

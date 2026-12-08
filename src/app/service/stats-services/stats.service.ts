@@ -45,10 +45,23 @@ export class StatsService {
   }
 
   // Chiamata al tuo Coach su Vercel
+  // getAiCoachAnalysis(reportData: any): Observable<any> {
+  //   const url = 'https://val-app-three.vercel.app/api/coach';
+  //   return this.http.post(url, { stats: reportData });
+  // }
+
   getAiCoachAnalysis(reportData: any): Observable<any> {
     const url = 'https://val-app-three.vercel.app/api/coach';
-    return this.http.post(url, { stats: reportData });
+
+    const payload = {
+      ...reportData,
+      output_language: 'English',
+      system_directive: 'CRITICAL: You must respond strictly in English using concise, technical Valorant coaching terminology. Do not use Italian.'
+    };
+
+    return this.http.post(url, { stats: payload });
   }
+
 
   getRankTiers(): Observable<any> {
     return this.http.get('https://valorant-api.com/v1/competitivetiers');

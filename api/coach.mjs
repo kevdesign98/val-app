@@ -9,8 +9,8 @@ export default async function handler(req, res) {
     try {
         // Deve corrispondere al nome su Vercel senza spazi!
         const apiKey = process.env.Gemini_API_Key;
-        if (!apiKey) throw new Error("Manca GEMINI_API_KEY su Vercel");
-        console.log("API Key trovata:", apiKey.substring(0, 5) + "...");
+        if (!apiKey) throw new Error("GEMINI_API_KEY is missing on Vercel");
+        console.log("API key found:", apiKey.substring(0, 5) + "...");
 
         const { stats } = req.body;
 
@@ -23,8 +23,9 @@ export default async function handler(req, res) {
             body: JSON.stringify({
                 contents: [{
                     parts: [{
-                        text: `Sei un coach di Valorant. Dati: KD ${stats.kd}, HS ${stats.hs}%. 
-            Rispondi SOLO con un JSON: {"summary": "...", "tip": "..."}`
+                        text: `You are a competitive Valorant coach. Respond strictly in English.
+                               Player stats: KD ${stats.kd}, HS ${stats.hs}%.
+                               Reply ONLY with a valid JSON object (no markdown, no extra text) in this exact format: {"summary": "...", "tip": "..."}`
                     }]
                 }]
             })
@@ -44,8 +45,8 @@ export default async function handler(req, res) {
 
     } catch (error) {
         return res.status(200).json({
-            summary: "Errore di connessione",
-            tip: "Dettaglio: " + error.message
+            summary: "Connection error",
+            tip: "Details: " + error.message
         });
     }
 }
